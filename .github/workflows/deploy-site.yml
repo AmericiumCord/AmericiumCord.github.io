@@ -46,6 +46,7 @@ jobs:
           fi
           cp src/web/discord.json dist/discord.json
           cp self/index.html dist/index.html
+          cp self/logo.svg dist/logo.svg
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: AmericiumCord/americium

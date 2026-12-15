@@ -1,7 +1,6 @@
 ﻿name: deploy-site
-# Publishes stable at the root and prerelease under /prerelease/ from the
-# AmericiumCord/americium GitHub releases, using the same scripts as the
-# project repository.
+# Publishes the landing page, the latest stable release's site archive at the
+# root, and prerelease-build's archive under /prerelease/.
 on:
   workflow_dispatch:
   repository_dispatch:
@@ -26,30 +25,32 @@ jobs:
         with:
           path: self
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: AmericiumCord/Americium
-          ref: main
-          path: src
-          persist-credentials: false
-          sparse-checkout: |
-            scripts/assemble-site.sh
-            scripts/old-loaders.sh
-            web/discord.json
-          sparse-checkout-cone-mode: false
-      - run: |
-          if gh release view --repo AmericiumCord/Americium >/dev/null 2>&1; then
-            sh src/scripts/assemble-site.sh dist
+      - name: Assemble site
+        run: |
+          set -eu
+          mkdir -p dist
+          place() {
+            archive=$1
+            target=$2
+            tar xzf "$archive" -C "$target" pkg plugins version.json
+            cp "$archive" "$target/site.tar.gz"
+            if tar tzf "$archive" | grep -qx discord.json; then
+              tar xzf "$archive" -C "$target" discord.json
+            fi
+          }
+          if curl -fsSL -o stable.tar.gz https://github.com/AmericiumCord/Americium/releases/latest/download/site.tar.gz; then
+            place stable.tar.gz dist
           else
-            echo "No published release yet; publishing the landing page only."
-            mkdir -p dist
+            echo "No stable site archive yet; publishing the landing page only."
           fi
-          cp src/web/discord.json dist/discord.json
+          if curl -fsSL -o prerelease.tar.gz https://github.com/AmericiumCord/Americium/releases/download/prerelease-build/site.tar.gz; then
+            mkdir -p dist/prerelease
+            place prerelease.tar.gz dist/prerelease
+          fi
+          curl -fsSL https://raw.githubusercontent.com/AmericiumCord/Americium/main/web/discord.json -o dist/discord.json
           cp self/index.html dist/index.html
           cp self/logo.svg dist/logo.svg
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: AmericiumCord/Americium
+          touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist

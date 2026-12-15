@@ -37,13 +37,18 @@ jobs:
             scripts/old-loaders.sh
             web/discord.json
           sparse-checkout-cone-mode: false
-      - run: sh src/scripts/assemble-site.sh dist
+      - run: |
+          if gh release view --repo AmericiumCord/americium >/dev/null 2>&1; then
+            sh src/scripts/assemble-site.sh dist
+          else
+            echo "No published release yet; publishing the landing page only."
+            mkdir -p dist
+          fi
+          cp src/web/discord.json dist/discord.json
+          cp self/index.html dist/index.html
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: AmericiumCord/americium
-      - run: |
-          cp src/web/discord.json dist/discord.json
-          cp self/index.html dist/index.html
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist

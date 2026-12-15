@@ -1,0 +1,51 @@
+﻿name: deploy-site
+# Publishes stable at the root and prerelease under /prerelease/ from the
+# AmericiumCord/americium GitHub releases, using the same scripts as the
+# project repository.
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [deploy-site]
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: self
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: AmericiumCord/americium
+          ref: main
+          path: src
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/assemble-site.sh
+            scripts/old-loaders.sh
+            web/discord.json
+          sparse-checkout-cone-mode: false
+      - run: sh src/scripts/assemble-site.sh dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: AmericiumCord/americium
+      - run: |
+          cp src/web/discord.json dist/discord.json
+          cp self/index.html dist/index.html
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

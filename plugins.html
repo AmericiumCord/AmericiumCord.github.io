@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugins | AmericiumCord</title>
+<meta name="description" content="Every plugin bundled with AmericiumCord, a client mod for Discord Phoenix. Rust compiled to WebAssembly, including ports of Equicord plugins.">
+<meta name="theme-color" content="#111214">
+<link rel="canonical" href="https://americiumcord.github.io/plugins.html">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AmericiumCord">
+<meta property="og:title" content="Plugins | AmericiumCord">
+<meta property="og:description" content="Every plugin bundled with AmericiumCord for Discord Phoenix, including ports of Equicord plugins.">
+<meta property="og:url" content="https://americiumcord.github.io/plugins.html">
+<meta property="og:image" content="https://americiumcord.github.io/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plugins | AmericiumCord">
+<meta name="twitter:description" content="Every plugin bundled with AmericiumCord for Discord Phoenix.">
+<meta name="twitter:image" content="https://americiumcord.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+  :root {
+    --bg: #111214;
+    --panel: #1E1F22;
+    --panel-2: #2B2D31;
+    --border: #30343b;
+    --border-strong: #3c414a;
+    --text: #F2F3F5;
+    --muted: #949BA4;
+    --dim: #6f7680;
+    --accent: #38E1FF;
+    --accent-soft: rgba(56, 225, 255, 0.12);
+    --radius: 16px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(700px 340px at 50% -90px, rgba(56, 225, 255, 0.14), transparent 70%);
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  header.site {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px 0 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
+  .brand img { width: 34px; height: 34px; display: block; }
+  .cyan { color: var(--accent); }
+  nav.links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  nav.links a { color: var(--muted); font-size: 14px; font-weight: 550; padding: 8px 12px; border-radius: 10px; transition: color .15s, background .15s; }
+  nav.links a:hover, nav.links a[aria-current="page"] { color: var(--text); background: var(--panel); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: 12px; border: 1px solid var(--border); padding: 11px 18px;
+    font-size: 14px; font-weight: 700; color: var(--text); background: var(--panel);
+    transition: transform .15s, background .15s, border-color .15s;
+  }
+  .btn:hover { background: var(--panel-2); border-color: var(--border-strong); }
+  .btn:active { transform: scale(.97); }
+  .btn.small { padding: 8px 14px; font-size: 13px; }
+  .page-head { position: relative; padding: 58px 0 0; text-align: center; }
+  .kicker { color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; text-align: center; }
+  h1 { margin: 10px auto 12px; font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; font-size: clamp(34px, 5vw, 54px); line-height: 1.06; letter-spacing: -0.04em; }
+  .sub { margin: 0 auto; text-align: center; color: var(--muted); max-width: 660px; font-size: 16px; }
+  .sub strong { color: var(--text); }
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 36px; }
+  .search {
+    flex: 1 1 280px; max-width: 420px; display: flex; align-items: center; gap: 10px;
+    border: 1px solid var(--border); background: var(--panel); border-radius: 12px; padding: 11px 14px;
+  }
+  .search svg { flex: none; color: var(--dim); }
+  .search input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text);
+    font: inherit; font-size: 14px;
+  }
+  .search input::placeholder { color: var(--dim); }
+  .search:focus-within { border-color: var(--border-strong); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter {
+    border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+    border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer;
+    transition: color .15s, background .15s, border-color .15s;
+  }
+  .filter:hover { color: var(--text); border-color: var(--border-strong); }
+  .filter[aria-pressed="true"] { background: var(--accent-soft); border-color: rgba(56, 225, 255, .45); color: #a6efff; }
+  .status { margin: 22px 0 0; color: var(--dim); font-size: 13px; text-align: center; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  .plugin-card {
+    display: flex; flex-direction: column; gap: 8px;
+    border: 1px solid var(--border); background: var(--panel); border-radius: 14px; padding: 20px;
+    transition: border-color .15s, background .15s, transform .15s;
+  }
+  .plugin-card:hover { border-color: var(--border-strong); background: #17181b; transform: translateY(-1px); }
+  .plugin-card h2 { margin: 0; font-size: 15px; letter-spacing: -0.01em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .plugin-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+  .tag { border: 1px solid var(--border); background: var(--panel-2); color: var(--dim); border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 650; }
+  .empty { margin: 40px 0; text-align: center; color: var(--muted); }
+  footer { margin-top: 72px; border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--dim); font-size: 12.5px; }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .footer-brand { display: flex; align-items: center; gap: 10px; }
+  .footer-brand img { width: 24px; height: 24px; display: block; }
+  .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  .footer-links a:hover { color: var(--text); }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    nav.links { display: none; }
+    .grid { grid-template-columns: 1fr; }
+    .btn { width: 100%; }
+    header.site .btn { width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site wrap">
+  <a class="brand" href="index.html">
+    <img src="logo.svg" alt="">
+    <span>Americium<span class="cyan">Cord</span></span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="plugins.html" aria-current="page">Plugins</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#equicord">Equicord ports</a>
+    <a href="index.html#install">Install</a>
+    <a href="index.html#docs">Docs</a>
+    <a href="https://github.com/AmericiumCord/Americium" target="_blank" rel="noreferrer">GitHub</a>
+  </nav>
+  <a class="btn small" href="https://github.com/AmericiumCord/Americium/releases/latest" target="_blank" rel="noreferrer">Download</a>
+</header>
+
+<main class="wrap">
+  <div class="glow" aria-hidden="true"></div>
+  <section class="page-head">
+    <div class="kicker">Catalog</div>
+    <h1>Every bundled plugin</h1>
+    <p class="sub">AmericiumCord ships <strong id="total">81</strong> plugins written in Rust and compiled to WebAssembly, including <strong>14 ports of Equicord plugins</strong>. Turn them on in Settings &rarr; AmericiumCord.</p>
+  </section>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search plugins" aria-label="Search plugins" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="filters" role="group" aria-label="Filter by platform">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" type="button" data-filter="desktop" aria-pressed="false">Desktop</button>
+      <button class="filter" type="button" data-filter="mobile" aria-pressed="false">Android &amp; iOS</button>
+    </div>
+  </div>
+
+  <p class="status" id="status" role="status">Loading the catalog&hellip;</p>
+  <div class="grid" id="grid" hidden></div>
+  <noscript><p class="empty">The catalog needs JavaScript. Read <a href="plugins/index.json">plugins/index.json</a> or browse the <a href="https://github.com/AmericiumCord/Americium/tree/main/plugins">plugins folder</a> instead.</p></noscript>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span class="footer-brand"><img src="logo.svg" alt="">&copy; 2026 AmericiumCord. Built for Discord Phoenix, with plugins ported from Equicord.</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="https://github.com/AmericiumCord/Americium" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://github.com/AmericiumCord/Americium/blob/main/LICENSE" target="_blank" rel="noreferrer">License</a>
+      <a href="version.json">version.json</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const groups = {
+    desktop: ["desktop", "windows", "windows-x86_64", "linux", "linux-x86_64", "macos-x86_64"],
+    mobile: ["android", "ios", "mobile"],
+  };
+  const labels = {
+    android: "Android", ios: "iOS", mobile: "Mobile", desktop: "Desktop",
+    windows: "Windows", "windows-x86_64": "Windows", linux: "Linux",
+    "linux-x86_64": "Linux", "macos-x86_64": "macOS",
+  };
+  const grid = document.getElementById("grid");
+  const status = document.getElementById("status");
+  const search = document.getElementById("search");
+  const total = document.getElementById("total");
+  let plugins = [];
+  let filter = "all";
+
+  const platforms = (plugin) => [...new Set((Array.isArray(plugin.platform) ? plugin.platform : []).map((p) => labels[p] || p))];
+
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const shown = plugins.filter((plugin) => {
+      const list = Array.isArray(plugin.platform) ? plugin.platform : [];
+      if (filter !== "all" && list.length > 0 && !list.some((p) => groups[filter].includes(p))) return false;
+      if (!query) return true;
+      return plugin.name.toLowerCase().includes(query) || plugin.description.toLowerCase().includes(query);
+    });
+    grid.replaceChildren();
+    for (const plugin of shown) {
+      const card = document.createElement("a");
+      card.className = "plugin-card";
+      card.href = `https://github.com/AmericiumCord/Americium/tree/main/plugins/${plugin.name}`;
+      card.target = "_blank";
+      card.rel = "noreferrer";
+
+      const name = document.createElement("h2");
+      name.textContent = plugin.name;
+      const description = document.createElement("p");
+      description.textContent = plugin.description;
+      const tags = document.createElement("div");
+      tags.className = "tags";
+      const names = platforms(plugin);
+      if (names.length === 0) names.push("All platforms");
+      for (const label of names) {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = label;
+        tags.append(tag);
+      }
+      card.append(name, description, tags);
+      grid.append(card);
+    }
+    grid.hidden = shown.length === 0;
+    status.textContent = shown.length === plugins.length
+      ? `${plugins.length} plugins`
+      : `${shown.length} of ${plugins.length} plugins`;
+  }
+
+  search.addEventListener("input", render);
+  for (const button of document.querySelectorAll(".filter")) {
+    button.addEventListener("click", () => {
+      filter = button.dataset.filter;
+      for (const other of document.querySelectorAll(".filter")) {
+        other.setAttribute("aria-pressed", String(other === button));
+      }
+      render();
+    });
+  }
+
+  fetch("plugins/index.json", { cache: "no-cache" })
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    })
+    .then((catalog) => {
+      plugins = catalog.sort((a, b) => a.name.localeCompare(b.name));
+      total.textContent = String(plugins.length);
+      render();
+    })
+    .catch(() => {
+      grid.replaceChildren();
+      grid.hidden = true;
+      status.innerHTML = 'The catalog could not be loaded. Read <a href="plugins/index.json">plugins/index.json</a> or the <a href="https://github.com/AmericiumCord/Americium/tree/main/plugins">plugins folder</a> instead.';
+    });
+})();
+</script>
+
+</body>
+</html>

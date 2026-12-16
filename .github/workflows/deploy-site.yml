@@ -48,8 +48,14 @@ jobs:
             place prerelease.tar.gz dist/prerelease
           fi
           curl -fsSL https://raw.githubusercontent.com/AmericiumCord/Americium/main/web/discord.json -o dist/discord.json
-          cp self/index.html dist/index.html
-          cp self/logo.svg dist/logo.svg
+          mkdir -p dist/plugins
+          for script in americium-linux.sh americium-macos.sh install-discord.sh; do
+            curl -fsSL "https://raw.githubusercontent.com/AmericiumCord/Americium/main/scripts/$script" -o "dist/plugins/$script"
+            chmod +x "dist/plugins/$script"
+          done
+          cp self/index.html self/plugins.html self/404.html self/logo.svg \
+             self/logo-180.png self/logo-512.png self/og.png self/site.webmanifest \
+             self/robots.txt self/sitemap.xml dist/
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

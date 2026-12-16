@@ -3,10 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AmericiumCord</title>
-<meta name="description" content="AmericiumCord is a plugin platform for Discord Phoenix, with Rust/Wasm plugins including ports of Equicord plugins.">
-<meta name="theme-color" content="#1E1F22">
+<title>AmericiumCord | A modern client mod for Discord Phoenix</title>
+<meta name="description" content="AmericiumCord adds 81 Rust/Wasm plugins, themes, and quality-of-life features to Discord Phoenix, including ports of Equicord plugins. Free and open source on Windows, Linux, macOS, Android, and iOS.">
+<meta name="theme-color" content="#111214">
+<link rel="canonical" href="https://americiumcord.github.io/">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AmericiumCord">
+<meta property="og:title" content="AmericiumCord">
+<meta property="og:description" content="81 Rust/Wasm plugins for Discord Phoenix, including ports of Equicord plugins.">
+<meta property="og:url" content="https://americiumcord.github.io/">
+<meta property="og:image" content="https://americiumcord.github.io/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AmericiumCord logo and wordmark">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AmericiumCord">
+<meta name="twitter:description" content="81 Rust/Wasm plugins for Discord Phoenix, including ports of Equicord plugins.">
+<meta name="twitter:image" content="https://americiumcord.github.io/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap">
@@ -308,6 +325,20 @@
     .equicord { padding: 20px; }
   }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AmericiumCord",
+  "url": "https://americiumcord.github.io/",
+  "description": "A client mod and plugin platform for Discord Phoenix with 81 Rust/Wasm plugins, including ports of Equicord plugins.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows, Linux, macOS, Android, iOS",
+  "license": "https://github.com/AmericiumCord/Americium/blob/main/LICENSE",
+  "downloadUrl": "https://github.com/AmericiumCord/Americium/releases/latest",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 </head>
 <body>
 
@@ -317,6 +348,7 @@
     <span>Americium<span class="cyan">Cord</span></span>
   </a>
   <nav class="links" aria-label="Main">
+    <a href="plugins.html">Plugins</a>
     <a href="#features">Features</a>
     <a href="#equicord">Equicord ports</a>
     <a href="#install">Install</a>
@@ -338,7 +370,7 @@
         Bundled plugins are written in Rust and compiled to WebAssembly, and many are
         <strong>ports of Equicord plugins</strong> rebuilt for Phoenix.
       </p>
-      <p class="tagline">Element 95 &middot; Discord, aufgeladen</p>
+      <p class="tagline">Element 95 &middot; Discord, amplified</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/AmericiumCord/Americium/releases/latest" target="_blank" rel="noreferrer">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -372,7 +404,7 @@
             <div class="side-item">Installed themes <span class="dot"></span></div>
           </aside>
           <div class="mainpane">
-            <div class="pane-head"><h3>Bundled plugins</h3><span>83 plugins &middot; Rust + Wasm</span></div>
+            <div class="pane-head"><h3>Bundled plugins</h3><span>81 plugins &middot; Rust + Wasm</span></div>
             <div class="cards">
               <div class="mini">
                 <div class="mini-top"><h4>friend-activity</h4><span class="toggle on"></span></div>
@@ -402,10 +434,10 @@
     <h2>Built for Discord Phoenix</h2>
     <p class="sub">No root or Xposed needed. On desktop, AmericiumCord never patches Discord's files, so Discord updates do not undo it.</p>
     <div class="stats">
-      <div class="stat"><b>83</b><span>bundled plugins</span></div>
+      <div class="stat"><b>81</b><span>bundled plugins</span></div>
       <div class="stat"><b>14</b><span>ported from Equicord</span></div>
       <div class="stat"><b>5</b><span>platforms supported</span></div>
-      <div class="stat"><b>Rust + JS</b><span>plugin runtimes</span></div>
+      <div class="stat"><b>Rust + Wasm</b><span>plugin runtime</span></div>
     </div>
     <div class="feature-grid">
       <div class="card">
@@ -462,7 +494,7 @@
         <h3>Ported from <a href="https://github.com/Equicord/Equicord" target="_blank" rel="noreferrer" style="color:var(--accent)">Equicord</a></h3>
         <p>These bundled plugins started as Equicord plugins. Each port reimplements the behavior natively for AmericiumCord's Rust/Wasm plugin runtime.</p>
       </div>
-      <a class="btn small" href="https://github.com/Equicord/Equicord" target="_blank" rel="noreferrer">Equicord on GitHub</a>
+      <a class="btn small" href="plugins.html">All 81 plugins</a>
     </div>
     <div class="plugins">
       <div class="plugin"><span class="badge">FA</span><div><h4>friend-activity</h4><p>Toasts when a friend joins a voice channel, and when a friend gets a new mutual friend.</p></div></div>
@@ -498,14 +530,14 @@
       </div>
       <div class="card">
         <h3>Linux</h3>
-        <p>Installs Discord Phoenix into <code>~/.local/opt/discord-phoenix</code> and adds AmericiumCord to your app menu. Unpacking needs <code>brotli</code> or <code>node</code>.</p>
-        <pre class="cmd">curl -fsSL https://americiumcord.github.io/plugins/install-discord.sh | sh</pre>
-        <div class="after"><a class="btn small" href="https://github.com/AmericiumCord/Americium" target="_blank" rel="noreferrer">Read Linux notes</a></div>
+        <p>Installs Discord Phoenix and AmericiumCord into <code>~/.local/opt/discord-phoenix</code> and adds AmericiumCord to your app menu. Unpacking needs <code>brotli</code> or <code>node</code>.</p>
+        <pre class="cmd">curl -fsSL https://americiumcord.github.io/plugins/americium-linux.sh | sh</pre>
+        <div class="after"><a class="btn small" href="https://github.com/AmericiumCord/Americium#install" target="_blank" rel="noreferrer">Read Linux notes</a></div>
       </div>
       <div class="card">
         <h3>macOS</h3>
-        <p>Quit Discord Phoenix and AmericiumCord, then run the same installer in Terminal. It creates a separate AmericiumCord app with a re-signed copy of Discord Phoenix and leaves Discord's app untouched.</p>
-        <pre class="cmd">curl -fsSL https://americiumcord.github.io/plugins/install-discord.sh | sh</pre>
+        <p>Quit Discord Phoenix and AmericiumCord, then run the installer in Terminal. It creates a separate AmericiumCord app with a re-signed copy of Discord Phoenix and leaves Discord's app untouched.</p>
+        <pre class="cmd">curl -fsSL https://americiumcord.github.io/plugins/americium-macos.sh | sh</pre>
       </div>
       <div class="card">
         <h3>Android and iOS</h3>

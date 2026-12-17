@@ -1,7 +1,11 @@
 {
-  "loader": "2026.12.15.2131-b87b542",
-  "loader_crcs": {},
-  "launcher_crcs": {},
+  "loader": "2026.12.17.0941-ea61081",
+  "loader_crcs": {
+    "phoenix-windows-x86_64.dll": 3894299771
+  },
+  "launcher_crcs": {
+    "americium-windows-x86_64.exe": 3489050434
+  },
   "plugins": {},
   "wasm_plugins": {
     "always-expand-roles": 1413618613,

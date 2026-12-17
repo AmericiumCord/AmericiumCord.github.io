@@ -1,10 +1,10 @@
 {
-  "loader": "2026.12.17.0941-ea61081",
+  "loader": "2026.12.17.1035-7117287",
   "loader_crcs": {
-    "phoenix-windows-x86_64.dll": 3894299771
+    "phoenix-windows-x86_64.dll": 913769707
   },
   "launcher_crcs": {
-    "americium-windows-x86_64.exe": 3489050434
+    "americium-windows-x86_64.exe": 4005042171
   },
   "plugins": {},
   "wasm_plugins": {
